@@ -21,4 +21,3 @@ A privacy-focused, incredibly secure image steganography web application. Hide y
 ### ⚠️ Disclaimer
 **This project is intended for educational and security research purposes only.** The creators and contributors are not responsible for how this software is used. Steganography and cryptography tools should be used responsibly, ethically, and in accordance with all applicable local, state, and international laws. Do not use this software to hide malicious payloads, evade lawful data policies, or engage in illicit activities.
 
-*Note: This project was built strictly manually. Absolutely no artificial intelligence was used to write this software.*
