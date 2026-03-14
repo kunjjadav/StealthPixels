@@ -17,4 +17,8 @@ A privacy-focused, incredibly secure image steganography web application. Hide y
 3. Start the server: `python -m uvicorn main:app`
 4. Access the UI at `http://127.0.0.1:8000`
 
-`Note: This project was built strictly manually. Absolutely no artificial intelligence was used to write this software.`
+---
+### ⚠️ Disclaimer
+**This project is intended for educational and security research purposes only.** The creators and contributors are not responsible for how this software is used. Steganography and cryptography tools should be used responsibly, ethically, and in accordance with all applicable local, state, and international laws. Do not use this software to hide malicious payloads, evade lawful data policies, or engage in illicit activities.
+
+*Note: This project was built strictly manually. Absolutely no artificial intelligence was used to write this software.*
