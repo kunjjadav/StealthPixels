@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StealthPixels | Image Steganography</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="ri-fingerprint-line"></i>
+                <h1>Stealth<span>Pixels</span></h1>
+            </div>
+            <p class="subtitle">Hide messages in plain sight using LSB Steganography.</p>
+        </header>
+
+        <main class="glass-panel">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="encode">
+                    <i class="ri-lock-fill"></i> Encode Message
+                </button>
+                <button class="tab-btn" data-tab="decode">
+                    <i class="ri-lock-unlock-fill"></i> Extract Message
+                </button>
+            </div>
+
+            <!-- ENCODE SECTION -->
+            <section id="encode" class="tab-content active">
+                <form id="encodeForm" class="stego-form">
+                    
+                    <div class="upload-area" id="encodeUploadArea">
+                        <input type="file" id="encodeImage" name="image" accept="image/png, image/jpeg" required hidden>
+                        <i class="ri-image-add-line upload-icon"></i>
+                        <p>Drag & Drop an image here or <span class="highlight">Browse</span></p>
+                        <p class="file-hint">Supports PNG, JPG (Output will be PNG)</p>
+                        <img id="encodePreview" class="image-preview" src="" alt="Preview" style="display: none;">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="secretMessage">Secret Message</label>
+                        <textarea id="secretMessage" name="message" rows="4" placeholder="Enter the text you want to hide..." required></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="encodePassword">Secret Key (Optional)</label>
+                        <input type="password" id="encodePassword" name="password" placeholder="Enter a password to encrypt the message...">
+                    </div>
+
+                    <button type="submit" class="action-btn" id="encodeSubmitBtn">
+                        <span class="btn-text">Embed Message</span>
+                        <i class="ri-arrow-right-line btn-icon"></i>
+                        <div class="loader" style="display: none;"></div>
+                    </button>
+                </form>
+
+                <div id="encodeResult" class="result-area" style="display:none;">
+                    <h3>Success! <i class="ri-checkbox-circle-fill success-icon"></i></h3>
+                    <p>Your message has been securely embedded.</p>
+                    <a id="downloadLink" class="download-btn" href="#" download>
+                        <i class="ri-download-cloud-2-line"></i> Download Stealth Image
+                    </a>
+                </div>
+            </section>
+
+            <!-- DECODE SECTION -->
+            <section id="decode" class="tab-content">
+                <form id="decodeForm" class="stego-form">
+                    
+                    <div class="upload-area" id="decodeUploadArea">
+                        <input type="file" id="decodeImage" name="image" accept="image/png" required hidden>
+                        <i class="ri-search-eye-line upload-icon"></i>
+                        <p>Drag & Drop an encoded PNG here or <span class="highlight">Browse</span></p>
+                        <p class="file-hint">Must be a lossless PNG file</p>
+                        <img id="decodePreview" class="image-preview" src="" alt="Preview" style="display: none;">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="decodePassword">Secret Key (Optional)</label>
+                        <input type="password" id="decodePassword" name="password" placeholder="Enter the password to decrypt the message...">
+                    </div>
+
+                    <button type="submit" class="action-btn" id="decodeSubmitBtn">
+                        <span class="btn-text">Extract Message</span>
+                        <i class="ri-radar-line btn-icon"></i>
+                        <div class="loader" style="display: none;"></div>
+                    </button>
+                </form>
+
+                <div id="decodeResult" class="result-area" style="display:none;">
+                    <h3>Extracted Message</h3>
+                    <div class="message-box">
+                        <p id="extractedText"></p>
+                        <button id="copyBtn" class="icon-btn" title="Copy to clipboard">
+                            <i class="ri-clipboard-line"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>Designed for secure local steganography. No images are stored on our servers.</p>
+        </footer>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
